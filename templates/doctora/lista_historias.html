@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Historias Clínicas{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Historias Clínicas</h1>
+
+<div class="row">
+    {% for historia in historias %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ historia.apellidopaterno }} {{ historia.apellidomaterno }} {{ historia.nombres }}
+                </h5>
+                <p class="card-text">
+                    <strong>Edad:</strong> {{ historia.edad }}<br>
+                    <strong>Teléfono:</strong> {{ historia.telefono }}<br>
+                    <strong>Diagnóstico:</strong> {{ historia.diagnostico }}
+                </p>
+                <a href="{% url 'detalle_historia' historia.id %}" class="btn btn-primary">
+                    Ver historia
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">
+            No hay historias registradas.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

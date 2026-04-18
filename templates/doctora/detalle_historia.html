@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Historia{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">Historia Clínica</h2>
+    </div>
+    <div class="card-body">
+        <p><strong>Nombre:</strong> {{ historia.apellidopaterno }} {{ historia.apellidomaterno }} {{ historia.nombres }}</p>
+        <p><strong>Edad:</strong> {{ historia.edad }}</p>
+        <p><strong>Fecha y lugar de nacimiento:</strong> {{ historia.fechaylugardenacimiento }}</p>
+        <p><strong>Domicilio:</strong> {{ historia.domicilio }}</p>
+        <p><strong>Teléfono:</strong> {{ historia.telefono }}</p>
+        <p><strong>Descripción:</strong> {{ historia.descripcion }}</p>
+        <p><strong>Hábitos:</strong> {{ historia.habitoalimentacionvivienda }}</p>
+        <p><strong>Enfermedades previas:</strong> {{ historia.enfermedadespreviascirugiasalergias }}</p>
+        <p><strong>Padecimiento actual:</strong> {{ historia.descripciondelpadecimiento }}</p>
+        <p><strong>Peso:</strong> {{ historia.peso }}</p>
+        <p><strong>Talla:</strong> {{ historia.talla }}</p>
+        <p><strong>TA:</strong> {{ historia.ta }}</p>
+        <p><strong>FC:</strong> {{ historia.fc }}</p>
+        <p><strong>Observaciones:</strong> {{ historia.observaciones }}</p>
+        <p><strong>Diagnóstico:</strong> {{ historia.diagnostico }}</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+        <h3 class="mb-0">Recetas</h3>
+    </div>
+    <div class="card-body">
+        {% if recetas %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Medicamento</th>
+                            <th>Dosis</th>
+                            <th>Frecuencia</th>
+                            <th>Duración</th>
+                            <th>Indicaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for receta in recetas %}
+                        <tr>
+                            <td>{{ receta.fecha }}</td>
+                            <td>{{ receta.medicamento }}</td>
+                            <td>{{ receta.dosis }}</td>
+                            <td>{{ receta.frecuencia }}</td>
+                            <td>{{ receta.duracion }}</td>
+                            <td>{{ receta.indicaciones }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                Esta historia clínica no tiene recetas registradas.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'lista_historias' %}" class="btn btn-secondary mt-3">Volver</a>
+{% endblock %}
